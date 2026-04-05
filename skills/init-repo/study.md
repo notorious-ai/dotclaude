@@ -1,108 +1,55 @@
 # Phase 1: Study the Reference Repository
 
-Explore the reference repository to understand its infrastructure patterns.
+Deeply explore the reference repository to understand how it was initialized.
 The reference was provided as an argument to `/init-repo` and is referred to
 below as `<ref>`.
 
-## Parallel exploration
+## Goal
 
-Launch four agents simultaneously to gather information. Each agent focuses
-on one dimension of the reference repo.
+Produce a synthesis that captures everything needed to replicate the
+reference's infrastructure pattern in a different repository. The synthesis
+must be thorough enough that someone unfamiliar with the reference could
+plan an adapted version from it alone.
 
-### Agent 1 — Issues and comments
+## What to explore
 
-Fetch all issues, prioritizing infrastructure-related ones (settings, CI,
-security, dependency management, housekeeping, documentation).
+Study the reference across these dimensions. Use `gh` CLI, local file reads,
+and git history as appropriate. Parallelize where it helps.
 
-```
-gh issue list -R <ref> --state all --limit 50
-gh issue view <N> -R <ref> --comments
-```
+- **Issues**: structure, hierarchy (parent/sub-issues), bodies, comments,
+  labels, state transitions, blocking relationships. Pay attention to what
+  goes in the issue body versus what goes in comments — this reflects the
+  problem-space / solution-space split.
 
-For each infrastructure issue, extract:
-- Title and body (motivation, scope, definition of done)
-- Comments (implementation notes, proof of completion, audit trail)
-- Parent/child relationships (sub-issues)
-- Labels and assignees
-- Open/closed state and the reason (PR, manual, superseded)
+- **Pull requests**: which PRs implement which issues, the files they touch,
+  how they relate to each other, merge order.
 
-### Agent 2 — Pull requests and diffs
+- **Files**: the infrastructure files that exist in the repo today (workflows,
+  configuration, documentation, linter config, module definition, etc.) and
+  their contents.
 
-```
-gh pr list -R <ref> --state all --limit 50
-gh pr view <N> -R <ref>
-gh pr diff <N> -R <ref>
-```
+- **Git history**: how the infrastructure was built up over time. Was it
+  incremental or monolithic? What was the branch and merge strategy?
 
-For each PR that relates to infrastructure:
-- Which issue it closes or relates to
-- The files it creates or modifies
-- How the implementation evolved across commits (incremental vs. monolithic)
-- The PR description structure (title style, body content)
+If the reference is cloned locally, prefer reading files directly over API
+calls.
 
-### Agent 3 — File structure and contents
+## What to synthesize
 
-Read the reference repo's infrastructure files. If the reference is cloned
-locally, read files directly (faster and more reliable). Otherwise use
-`gh api` to fetch contents.
+After exploring, distill the findings into a structured summary. The exact
+format is up to you, but the synthesis must answer:
 
-Priority files:
-- `.github/workflows/*.yml` — CI, automation, security scanning
-- `.github/dependabot.yml` — dependency monitoring configuration
-- `.github/release.yml` — release notes categories
-- Linter configuration (`.golangci.yml`, `.eslintrc`, etc.)
-- Module/package definition (`go.mod`, `package.json`, etc.)
-- `CLAUDE.md` and `.claude/` — Claude Code configuration
-- `README.md` — badges, structure, links
-- `docs/` — documentation framework, ADRs
-
-For each file, note its purpose and how it relates to the issues/PRs.
-
-### Agent 4 — Git history
-
-```
-git log --oneline --graph --all
-```
-
-If the reference is not cloned locally, use `gh api` to fetch recent commits.
-
-Understand:
-- The chronological order in which infrastructure was added
-- How PRs layered onto each other
-- Whether infrastructure was built incrementally or in bulk
-- Branch naming conventions
-
-## Synthesis
-
-After all agents return, produce a structured summary covering:
-
-1. **Infrastructure concerns** — Each concern the reference repo addresses,
-   with a one-line description of what it does and why.
-
-2. **Issue structure** — How the reference organizes its issues:
-   - Parent/umbrella issue pattern
-   - Sub-issue bodies: what goes in the body vs. comments
-   - Definition-of-done patterns
-   - Living-record issues (closed and reopened as an audit trail)
-
-3. **Dependency graph** — Which issues block which, and the rationale for
-   each dependency (e.g., "CI depends on module init because it needs code
-   to build").
-
-4. **PR mapping** — Which PR implements which issue, the merge order, and
-   how many commits each PR contains.
-
-5. **File inventory** — Every infrastructure file with its purpose, noting
-   which issue/PR introduced it.
-
-6. **Conventions** — Patterns observed in the reference repo's commit
-   messages, PR titles, branch names, and tool choices. These serve as a
-   fallback when the executing user has no stated preference.
+1. What infrastructure concerns does the reference address, and why?
+2. How are the issues organized? (hierarchy, what's in bodies vs. comments,
+   how completion is tracked)
+3. What depends on what? (the blocking graph and the rationale behind it)
+4. How did the issues become PRs? (mapping, merge order, commit granularity)
+5. What infrastructure files exist and what is each one's purpose?
 
 ## Present to user
 
-Share the synthesis and wait for confirmation before proceeding to Phase 2.
-The user may correct misunderstandings or highlight patterns to prioritize
-or skip.
+Share the synthesis and wait for confirmation before proceeding. The user may
+correct misunderstandings, highlight patterns to prioritize, or flag things
+to skip.
 
 After approval, read `${CLAUDE_SKILL_DIR}/plan.md` and begin Phase 2.
