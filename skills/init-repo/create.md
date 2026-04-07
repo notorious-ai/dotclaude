@@ -7,10 +7,9 @@ Create the issues approved in Phase 2.
 The approved plan exists as issues on GitHub: parent with sub-issues, linked
 hierarchy, blocking relationships set, implementation-notes comments posted.
 
-## Issue creation
+## Non-obvious mechanics
 
-Create issues with `gh issue create`. Use HEREDOC for bodies to avoid shell
-interpolation issues:
+Use HEREDOC to avoid shell interpolation in issue bodies:
 
 ```bash
 gh issue create --title "<title>" --body "$(cat <<'EOF'
@@ -19,19 +18,7 @@ EOF
 )"
 ```
 
-For issues with implementation notes, post them as the first comment
-immediately after creation:
-
-```bash
-gh issue comment <N> --body "$(cat <<'EOF'
-<implementation notes>
-EOF
-)"
-```
-
-## Hierarchy and dependencies
-
-Link sub-issues to the parent using the GraphQL `addSubIssue` mutation:
+Link sub-issues to the parent via GraphQL (not available through `gh` CLI):
 
 ```bash
 PARENT_ID=$(gh issue view <parent> --json id -q .id)
@@ -49,7 +36,8 @@ gh api graphql -f query="
 "
 ```
 
-For blocking relationships, try:
+Set blocking relationships (this mutation name has changed before; fall back
+to documenting in the parent issue if it fails):
 
 ```bash
 BLOCKED_ID=$(gh issue view <blocked> --json id -q .id)
@@ -67,15 +55,8 @@ gh api graphql -f query="
 "
 ```
 
-The blocking mutation name has changed before. If it fails, document the
-intended relationships in a comment on the parent issue and note which need
-to be set in the GitHub UI.
-
-## Org-admin tasks
-
-Some actions (org-level settings comments, label management, rulesets) may
-require a different GitHub user with admin access. If so, ask the user how
-to handle it — `gh auth switch` is an option.
+Some actions (org-level settings, label management, rulesets) may require a
+different GitHub user with admin access — `gh auth switch` is an option.
 
 ## Present to user
 

@@ -3,45 +3,20 @@
 Implement the initialization issues as pull requests. This phase is often
 run in a separate Claude Code session from phases 1-3.
 
-## Orientation (if new session)
-
-1. Read the open issues (`gh issue list`).
-2. Read the parent issue body and comments — the body contains a link to the
-   reference repository. Extract the `owner/repo` from it.
-3. Read each sub-issue to understand the plan and what remains open.
-4. Study the reference repo's corresponding PRs. A local clone (if
-   available) is the richest source; otherwise use `gh` CLI.
-
 ## Goal
 
 Each open issue becomes either a PR (for code/config changes) or an audit
 comment (for manual settings). By the end, all sub-issues are closed and
 the parent issue reflects completion.
 
-## Execution strategy
+If this is a new session, orient by reading the open issues — the parent
+issue links to the reference repository.
 
-Group PRs by their blocking dependencies: independent PRs can run in
-parallel (use the Agent tool with `isolation: "worktree"` to avoid
-conflicts), dependent PRs wait for their blockers to merge. Rebase between
-merges.
+## Non-obvious mechanics
 
-For each PR agent, provide the issue it closes, the reference PR to follow,
-and the adaptations needed. The agent should study the reference PR's actual
-diff and adapt it for this project.
+Use the Agent tool with `isolation: "worktree"` for parallel PR work to
+avoid conflicts between agents.
 
-Some issues (repo settings, security) require manual configuration via
-`gh api` rather than PRs. These can proceed in parallel with any wave.
 Settings that require admin access may need `gh auth switch`.
 
-Present the execution plan to the user before starting.
-
-## Merging
-
-Merge PRs in dependency order. Each merge requires user approval. Rebase
-remaining branches onto `origin/main` between merges and wait for CI before
-proceeding.
-
-## Completion
-
-Verify all sub-issues are closed, then close the parent issue (or leave it
-open if it serves as a living index). Summarize what was accomplished.
+Each merge requires user approval.
