@@ -31,8 +31,8 @@ and git history as appropriate. Parallelize where it helps.
 - **Git history**: how the infrastructure was built up over time. Was it
   incremental or monolithic? What was the branch and merge strategy?
 
-If the reference is cloned locally, prefer reading files directly over API
-calls.
+A local clone of the reference (if available) is the richest source for
+file contents and git history.
 
 ## What to synthesize
 

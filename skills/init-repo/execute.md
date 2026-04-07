@@ -9,9 +9,8 @@ run in a separate Claude Code session from phases 1-3.
 2. Read the parent issue body and comments — the body contains a link to the
    reference repository. Extract the `owner/repo` from it.
 3. Read each sub-issue to understand the plan and what remains open.
-4. Study the reference repo's corresponding PRs
-   (`gh pr list -R <ref> --state all`). If the reference is cloned locally,
-   prefer reading files directly.
+4. Study the reference repo's corresponding PRs. A local clone (if
+   available) is the richest source; otherwise use `gh` CLI.
 
 ## Goal
 

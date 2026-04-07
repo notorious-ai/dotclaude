@@ -19,10 +19,13 @@ The user must provide a reference repository as the argument to this command.
 If `$ARGUMENTS` is empty or missing, **stop and ask the user** which
 repository to use as the reference before proceeding. Do not assume a default.
 
-The reference repository must be specified as `owner/repo`
-(e.g., `acme-corp/service-template`).
-
 **Reference:** `$ARGUMENTS`
+
+The user may also have a local clone of the reference repo, which makes
+exploration significantly richer (full git history, file reads without API
+calls, commit-level diffs). Ask whether a local clone is available and where
+it lives. It may also surface in the conversation, additional directories,
+or the user's session context.
 
 ## Current repository
 
