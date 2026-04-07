@@ -25,3 +25,26 @@ admin with `gh api repos/OWNER/REPO/collaborators`. If the current user
 lacks the required permissions, ask the user to switch credentials.
 
 Each merge requires user approval.
+
+## Proof of work
+
+An issue is not done until there is verifiable evidence it is done. Before
+closing an issue, post a proof comment demonstrating that each completion
+criterion is satisfied. For trivial PRs the PR itself is sufficient proof,
+but non-trivial or manual work requires explicit evidence.
+
+Techniques:
+
+- **API queries**: `gh api` outputs that confirm settings are applied,
+  scanning is active, rulesets are in place, etc.
+- **Workflow run links**: links to passing CI runs that cover the relevant
+  checks.
+- **Screenshots**: valuable for settings UIs and dashboards. If browsing
+  tools are available, capture screenshots directly. Otherwise, ask the user
+  to open a link and take a picture.
+- **Post-merge verification**: some issues cannot be fully verified until
+  their PR merges (e.g., branch protection rules that require status checks
+  to exist). Plan a follow-up pass after merge to complete the proof.
+
+Maintain a single proof comment per issue — edit it as evidence accumulates
+rather than posting new comments.
