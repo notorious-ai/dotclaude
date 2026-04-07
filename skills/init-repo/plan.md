@@ -20,7 +20,7 @@ For each infrastructure concern, decide: **Create**, **Skip**, or **Adapt**.
 One parent issue frames the initialization. Every other issue is a sub-issue
 of it. The parent is the only issue that references the reference repository.
 
-Each sub-issue body contains the motivation, scope, and completion criteria.
+Issue bodies describe the problem space only: what needs to exist and why.
 Implementation details belong in a first comment (the implementation notes),
 not in the body. Skip the comment for trivially small issues.
 
@@ -36,7 +36,9 @@ any adaptations.
 
 ## Wait for approval
 
-Present the plan. Iterate until the user approves.
+Present the plan in a format that invites refinement — the user will likely
+iterate several rounds before approving. Expect feedback on individual
+issues, ordering, scope, and phrasing.
 
 **Stop here** unless the user explicitly asks to continue to Phase 3.
 

@@ -9,14 +9,9 @@ hierarchy, blocking relationships set, implementation-notes comments posted.
 
 ## Non-obvious mechanics
 
-Use HEREDOC to avoid shell interpolation in issue bodies:
-
-```bash
-gh issue create --title "<title>" --body "$(cat <<'EOF'
-<body>
-EOF
-)"
-```
+Do not fill paragraphs or wrap lines in issue and comment bodies. Write each
+paragraph as a single long line; GitHub handles rendering. Hard-wrapped lines
+produce unwanted line breaks on the website.
 
 Link sub-issues to the parent via GraphQL (not available through `gh` CLI):
 
@@ -55,8 +50,8 @@ gh api graphql -f query="
 "
 ```
 
-Some actions (org-level settings, label management, rulesets) may require a
-different GitHub user with admin access — `gh auth switch` is an option.
+Some actions (org-level settings, label management, rulesets) may require
+admin access — this surfaces during execution, not issue creation.
 
 ## Present to user
 
